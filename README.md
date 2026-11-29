@@ -14,8 +14,9 @@ Widget hiển thị tốc độ mạng hiện đại hỗ trợ bố cục **2 d
 
 ## Tính năng chính / Features
 
-- **Hiển thị 2 dòng / 1 dòng gọn gàng (Two-Line / One-Line Monitor):**
-  - Mặc định hiển thị **2 dòng trên dưới** (trên: biểu tượng tải lên `go-up` + tốc độ upload; dưới: biểu tượng tải xuống `go-down` + tốc độ download), hỗ trợ chuyển sang kiểu **1 dòng ngang** trong phần cài đặt.
+- **Hiển thị 2 dòng / 1 dòng & Taskbar dọc gọn gàng (Two-Line / One-Line & Vertical Panel):**
+  - Mặc định hiển thị **2 dòng trên dưới** (trên: `↑` + tốc độ upload; dưới: `↓` + tốc độ download), hỗ trợ chuyển sang kiểu **1 dòng ngang** trong phần cài đặt.
+  - **Hỗ trợ thanh taskbar dọc (Vertical Panel):** tự động chuyển sang bố cục gọn gồm tiêu đề `NET` cùng 2 dòng tốc độ upload/download căn giữa, rút gọn đơn vị (`KB`, `MB`...), tự co cỡ chữ vừa chiều rộng panel và khóa các tùy chọn không áp dụng trong cài đặt.
   - Tương thích thanh Panel (ngang & dọc) và Desktop, kèm popup xem tốc độ hiện tại, tốc độ đỉnh (Peak) và nút đặt lại khi nhấp vào.
 - **Tùy chỉnh giao diện từng dòng độc lập (Independent Line Styling):**
   - Kiểu chữ (Font family) và cỡ chữ (`6–72 pt`) riêng cho dòng Upload và Download.

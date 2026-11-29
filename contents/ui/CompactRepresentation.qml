@@ -1,6 +1,7 @@
 import QtQuick
 import QtQuick.Layouts
 import org.kde.kirigami as Kirigami
+import org.kde.plasma.components as PlasmaComponents
 import org.kde.plasma.core as PlasmaCore
 import org.kde.plasma.plasmoid
 
@@ -28,6 +29,7 @@ Item {
 
     Layout.minimumWidth: inVerticalPanel ? 0 : Math.max(stableMinWidth, activeImplicitWidth + 8)
     Layout.preferredWidth: inVerticalPanel ? -1 : Layout.minimumWidth
+    Layout.maximumWidth: inVerticalPanel ? -1 : Layout.minimumWidth
     Layout.fillWidth: inVerticalPanel
 
     Layout.minimumHeight: activeImplicitHeight + 4
@@ -40,9 +42,26 @@ Item {
     ColumnLayout {
         id: linesColumn
         anchors.centerIn: parent
-        width: compactRoot.inVerticalPanel ? Math.min(parent.width - 4, implicitWidth) : implicitWidth
+        width: compactRoot.inVerticalPanel ? Math.max(0, parent.width - 4) : implicitWidth
         spacing: Plasmoid.configuration.lineSpacing
         visible: !compactRoot.isOneLine
+
+        // Compact header for vertical taskbar (matches CPU/RAM label style)
+        Text {
+            visible: compactRoot.inVerticalPanel
+            Layout.fillWidth: true
+            Layout.bottomMargin: 1
+            text: "NET"
+            color: Kirigami.Theme.textColor
+            opacity: 0.72
+            font.pointSize: 8
+            font.weight: Font.Medium
+            fontSizeMode: Text.HorizontalFit
+            minimumPointSize: 5
+            horizontalAlignment: Text.AlignHCenter
+            renderType: Text.NativeRendering
+            elide: Text.ElideNone
+        }
 
         SpeedLine {
             id: uploadLine
@@ -53,6 +72,7 @@ Item {
             fontBold: Plasmoid.configuration.uploadFontBold
             fontItalic: Plasmoid.configuration.uploadFontItalic
             customColor: Plasmoid.configuration.uploadColor
+            compactVertical: compactRoot.inVerticalPanel
             Layout.fillWidth: true
         }
 
@@ -65,6 +85,7 @@ Item {
             fontBold: Plasmoid.configuration.downloadFontBold
             fontItalic: Plasmoid.configuration.downloadFontItalic
             customColor: Plasmoid.configuration.downloadColor
+            compactVertical: compactRoot.inVerticalPanel
             Layout.fillWidth: true
         }
     }

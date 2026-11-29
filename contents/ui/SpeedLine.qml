@@ -13,30 +13,38 @@ RowLayout {
     property bool fontBold: false
     property bool fontItalic: false
     property string customColor: ""
+    property bool compactVertical: false
 
     readonly property color effectiveColor: (customColor && customColor.length > 0)
         ? customColor
         : Kirigami.Theme.textColor
 
-    readonly property real iconSize: Math.max(10, Math.round(speedLabel.font.pixelSize > 0
-        ? speedLabel.font.pixelSize
-        : fontSize * 1.25))
+    readonly property string directionGlyph: iconName === "go-down" ? "↓" : "↑"
 
-    spacing: 4
+    readonly property string displaySpeedText: compactVertical
+        ? speedText.replace(/\s+/g, "").replace(/\/s$/, "")
+        : speedText
 
-    Kirigami.Icon {
+    spacing: compactVertical ? 0 : 3
+
+    PlasmaComponents.Label {
         id: directionIcon
-        source: lineRoot.iconName
-        isMask: true
+        visible: !lineRoot.compactVertical
+        text: lineRoot.directionGlyph
         color: lineRoot.effectiveColor
-        Layout.preferredWidth: lineRoot.iconSize
-        Layout.preferredHeight: lineRoot.iconSize
+        font.family: (lineRoot.fontFamily && lineRoot.fontFamily.length > 0)
+            ? lineRoot.fontFamily
+            : Kirigami.Theme.defaultFont.family
+        font.pointSize: Math.max(6, lineRoot.fontSize)
+        font.bold: true
+        verticalAlignment: Text.AlignVCenter
+        textFormat: Text.PlainText
         Layout.alignment: Qt.AlignVCenter
     }
 
     PlasmaComponents.Label {
         id: speedLabel
-        text: lineRoot.speedText
+        text: lineRoot.displaySpeedText
         color: lineRoot.effectiveColor
         font.family: (lineRoot.fontFamily && lineRoot.fontFamily.length > 0)
             ? lineRoot.fontFamily
@@ -45,11 +53,16 @@ RowLayout {
         font.bold: lineRoot.fontBold
         font.italic: lineRoot.fontItalic
         font.features: ({ "tnum": 1 })
-        horizontalAlignment: Text.AlignRight
+        fontSizeMode: lineRoot.compactVertical ? Text.HorizontalFit : Text.FixedSize
+        minimumPointSize: 5
+        horizontalAlignment: lineRoot.compactVertical ? Text.AlignHCenter : Text.AlignRight
         verticalAlignment: Text.AlignVCenter
         textFormat: Text.PlainText
         elide: Text.ElideNone
+        clip: lineRoot.compactVertical
         Layout.fillWidth: true
+        Layout.minimumWidth: lineRoot.compactVertical ? 0 : -1
+        Layout.preferredWidth: lineRoot.compactVertical ? 0 : -1
         Layout.alignment: Qt.AlignVCenter
     }
 }

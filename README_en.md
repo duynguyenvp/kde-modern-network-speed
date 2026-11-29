@@ -14,8 +14,9 @@ A modern **2-line** (default) or **1-line** network speed monitor widget for KDE
 
 ## Features
 
-- **Two-Line / One-Line Monitor:**
-  - Defaults to a **2-line (stacked)** layout (top: upload icon `go-up` + upload speed; bottom: download icon `go-down` + download speed), with an option to switch to a **1-line (inline)** layout on horizontal panels.
+- **Two-Line / One-Line & Vertical Panel Monitor:**
+  - Defaults to a **2-line (stacked)** layout (top: `↑` + upload speed; bottom: `↓` + download speed), with an option to switch to a **1-line (inline)** layout on horizontal panels.
+  - **Vertical Panel Support:** automatically switches to a compact layout with a `NET` header and centered upload/download lines, compact units (`KB`, `MB`...), auto-fitting font size to panel width, and disabling inapplicable options in settings.
   - Compatible with horizontal & vertical Panels as well as the Desktop, with a click popup showing current speeds, peak speeds, and a reset button.
 - **Independent Line Styling:**
   - Separate font family and font size (`6–72 pt`) for Upload and Download lines.

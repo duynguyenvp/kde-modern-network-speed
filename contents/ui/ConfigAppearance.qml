@@ -4,11 +4,14 @@ import QtQuick.Layouts
 import org.kde.kcmutils as KCM
 import org.kde.kirigami as Kirigami
 import org.kde.kquickcontrols as KQuickControls
+import org.kde.plasma.core as PlasmaCore
 import org.kde.plasma.plasmoid
 import "i18n.js" as Tr
 
 KCM.SimpleKCM {
     id: configPage
+
+    readonly property bool isVerticalPanel: Plasmoid.formFactor === PlasmaCore.Types.Vertical
 
     property string cfg_uploadFontFamily
     property alias cfg_uploadFontSize: uploadFontSizeSpin.value
@@ -155,6 +158,7 @@ KCM.SimpleKCM {
         QQC2.SpinBox {
             id: uploadFontSizeSpin
             Kirigami.FormData.label: Tr.t("fontSize", configPage.lang)
+            enabled: !configPage.isVerticalPanel
             from: 6
             to: 72
             editable: true
@@ -231,6 +235,7 @@ KCM.SimpleKCM {
         QQC2.SpinBox {
             id: downloadFontSizeSpin
             Kirigami.FormData.label: Tr.t("fontSize", configPage.lang)
+            enabled: !configPage.isVerticalPanel
             from: 6
             to: 72
             editable: true
@@ -288,6 +293,7 @@ KCM.SimpleKCM {
             id: displayLayoutCombo
             Kirigami.FormData.label: Tr.t("displayLayout", configPage.lang)
             Layout.preferredWidth: Kirigami.Units.gridUnit * 14
+            enabled: !configPage.isVerticalPanel
             model: [
                 Tr.t("layoutTwoLines", configPage.lang),
                 Tr.t("layoutOneLine", configPage.lang)
